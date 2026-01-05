@@ -6,6 +6,7 @@ import Card from "react-bootstrap/Card";
 
 function ContactForm() {
   const [validated, setValidated] = useState(false);
+  const [hovered, setHovered] = useState(false);
 
   const handleSubmit = (event) => {
     const form = event.currentTarget;
@@ -21,10 +22,18 @@ function ContactForm() {
   };
 
   return (
-    <Container
-      className="d-flex justify-content-center align-items-center my-5"
-    >
-      <Card className="shadow p-4" style={{ maxWidth: "500px", width: "100%" }}>
+    <Container className="d-flex justify-content-center align-items-center my-5">
+      <Card
+        className="shadow p-4"
+        style={{
+          maxWidth: "500px",
+          width: "100%",
+          transition: "all 0.3s ease",
+          transform: hovered ? "translateY(-10px)" : "translateY(0)",
+        }}
+        onMouseEnter={() => setHovered(true)}
+        onMouseLeave={() => setHovered(false)}
+      >
         <Card.Body>
           <h3 className="text-center mb-4 fw-bold">Contact Us</h3>
 
@@ -82,4 +91,6 @@ function ContactForm() {
 }
 
 export default ContactForm;
+
+
 
