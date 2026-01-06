@@ -4,6 +4,7 @@ import AppNavbar from "./components/AppNavbar";
 import Hero from "./components/Hero";
 import AppCarousel from "./components/AppCarousel";
 import ProductCards from "./components/ProductCards";
+import ProductAccordian from "./components/ProductAccordian";
 import ContactForm from "./components/ContactForm";
 import Footer from "./components/Footer";
 
@@ -26,6 +27,7 @@ function App() {
               <Hero />
               <AppCarousel />
               <ProductCards />
+              <ProductAccordian />
               <ContactForm />
             </>
           }
