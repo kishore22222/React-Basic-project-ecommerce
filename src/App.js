@@ -1,25 +1,31 @@
-import { Routes, Route } from "react-router-dom";
+import { useContext } from "react";
+import { ThemeContext } from "./context/ThemeContext";
 
 import AppNavbar from "./components/AppNavbar";
+import Footer from "./components/Footer";
+import { Routes, Route } from "react-router-dom";
+
 import Hero from "./components/Hero";
 import AppCarousel from "./components/AppCarousel";
 import ProductCards from "./components/ProductCards";
-import ProductAccordian from "./components/ProductAccordian";
 import ContactForm from "./components/ContactForm";
-import Footer from "./components/Footer";
-
 import Products from "./components/Products";
 import About from "./components/About";
 
 function App() {
+  const { darkMode } = useContext(ThemeContext);
+
   return (
-    <>
-      {/* Navbar stays on all pages */}
+    <div
+      className={
+        darkMode
+          ? "bg-dark text-light min-vh-100"
+          : "bg-light text-dark min-vh-100"
+      }
+    >
       <AppNavbar />
 
-      {/* Page Routes */}
       <Routes>
-        {/* Home Page */}
         <Route
           path="/"
           element={
@@ -27,25 +33,20 @@ function App() {
               <Hero />
               <AppCarousel />
               <ProductCards />
-              <ProductAccordian />
               <ContactForm />
             </>
           }
         />
-
-        {/* Products Page */}
         <Route path="/products" element={<Products />} />
-
-        {/* About Page */}
         <Route path="/about" element={<About />} />
       </Routes>
 
-      {/* Footer stays on all pages */}
       <Footer />
-    </>
+    </div>
   );
 }
 
 export default App;
+
 
 
